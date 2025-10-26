@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liked Songs - Spotify</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(180deg, #5038a0 0%, #121212 300px);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: flex-end;
+            gap: 24px;
+            padding: 60px 0 24px;
+        }
+
+        .header-icon {
+            width: 232px;
+            height: 232px;
+            background: linear-gradient(135deg, #450af5, #c4efd9);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: 0 4px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-info h1 {
+            font-size: 96px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            letter-spacing: -0.04em;
+        }
+
+        .header-info p {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            padding: 24px 0;
+        }
+
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            background: #1db954;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.06);
+            background: #1ed760;
+        }
+
+        .shuffle-btn, .more-btn {
+            background: none;
+            border: none;
+            color: #b3b3b3;
+            font-size: 32px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .shuffle-btn:hover, .more-btn:hover {
+            color: #fff;
+        }
+
+        .songs-header {
+            display: grid;
+            grid-template-columns: 50px 4fr 3fr 2fr 50px;
+            gap: 16px;
+            padding: 8px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 16px;
+            color: #b3b3b3;
+            font-size: 12px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .song {
+            display: grid;
+            grid-template-columns: 50px 4fr 3fr 2fr 50px;
+            gap: 16px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            align-items: center;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .song:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .song-number {
+            color: #b3b3b3;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .song:hover .song-number {
+            display: none;
+        }
+
+        .song:hover .play-icon {
+            display: block;
+        }
+
+        .play-icon {
+            display: none;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .song-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .song-cover {
+            width: 40px;
+            height: 40px;
+            background: #282828;
+            border-radius: 2px;
+            flex-shrink: 0;
+            object-fit: cover;
+        }
+
+        .song-details h3 {
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+
+        .song-details p {
+            font-size: 14px;
+            color: #b3b3b3;
+        }
+
+        .song-album {
+            color: #b3b3b3;
+            font-size: 14px;
+        }
+
+        .song-album:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .song-date {
+            color: #b3b3b3;
+            font-size: 14px;
+        }
+
+        .song-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            justify-content: flex-end;
+        }
+
+        .heart-icon {
+            color: #1db954;
+            font-size: 16px;
+        }
+
+        .duration {
+            color: #b3b3b3;
+            font-size: 14px;
+        }
+
+        .more-icon {
+            color: #b3b3b3;
+            font-size: 18px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .song:hover .more-icon {
+            opacity: 1;
+        }
+
+        .more-icon:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">💜</div>
+            <div class="header-info">
+                <p>Playlist</p>
+                <h1>Liked Songs</h1>
+                <p><span id="song-count">42</span> songs</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="play-btn">▶</button>
+            <button class="shuffle-btn">🔀</button>
+            <button class="more-btn">⋯</button>
+        </div>
+
+        <div class="songs-header">
+            <div>#</div>
+            <div>Title</div>
+            <div>Album</div>
+            <div>Date added</div>
+            <div>⏱</div>
+        </div>
+
+        <div id="songs-list"></div>
+    </div>
+
+    <script>
+        const songs = [
+            { title: "Blinding Lights", artist: "The Weeknd", album: "After Hours", date: "5 days ago", duration: "3:20", cover: "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=200&h=200&fit=crop" },
+            { title: "Levitating", artist: "Dua Lipa", album: "Future Nostalgia", date: "1 week ago", duration: "3:23", cover: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200&h=200&fit=crop" },
+            { title: "Good 4 U", artist: "Olivia Rodrigo", album: "SOUR", date: "2 weeks ago", duration: "2:58", cover: "https://images.unsplash.com/photo-1611348586804-61bf6c080437?w=200&h=200&fit=crop" },
+            { title: "Save Your Tears", artist: "The Weeknd", album: "After Hours", date: "3 weeks ago", duration: "3:35", cover: "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=200&h=200&fit=crop" },
+            { title: "Peaches", artist: "Justin Bieber", album: "Justice", date: "1 month ago", duration: "3:18", cover: "https://images.unsplash.com/photo-1528722828814-77b9b83aafb2?w=200&h=200&fit=crop" },
+            { title: "drivers license", artist: "Olivia Rodrigo", album: "SOUR", date: "1 month ago", duration: "4:02", cover: "https://images.unsplash.com/photo-1611348586804-61bf6c080437?w=200&h=200&fit=crop" },
+            { title: "Positions", artist: "Ariana Grande", album: "Positions", date: "2 months ago", duration: "2:52", cover: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=200&h=200&fit=crop" },
+            { title: "Watermelon Sugar", artist: "Harry Styles", album: "Fine Line", date: "2 months ago", duration: "2:54", cover: "https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=200&h=200&fit=crop" },
+            { title: "Don't Start Now", artist: "Dua Lipa", album: "Future Nostalgia", date: "3 months ago", duration: "3:03", cover: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200&h=200&fit=crop" },
+            { title: "Therefore I Am", artist: "Billie Eilish", album: "Single", date: "3 months ago", duration: "2:54", cover: "https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?w=200&h=200&fit=crop" },
+            { title: "Willow", artist: "Taylor Swift", album: "evermore", date: "4 months ago", duration: "3:34", cover: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=200&h=200&fit=crop" },
+            { title: "34+35", artist: "Ariana Grande", album: "Positions", date: "4 months ago", duration: "2:53", cover: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=200&h=200&fit=crop" },
+            { title: "Mood", artist: "24kGoldn ft. iann dior", album: "El Dorado", date: "5 months ago", duration: "2:20", cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=200&h=200&fit=crop" },
+            { title: "Circles", artist: "Post Malone", album: "Hollywood's Bleeding", date: "5 months ago", duration: "3:35", cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200&h=200&fit=crop" },
+            { title: "Dynamite", artist: "BTS", album: "BE", date: "6 months ago", duration: "3:19", cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&h=200&fit=crop" }
+        ];
+
+        const songsList = document.getElementById('songs-list');
+        const playBtn = document.querySelector('.play-btn');
+        const shuffleBtn = document.querySelector('.shuffle-btn');
+        let isPlaying = false;
+
+        function renderSongs() {
+            songsList.innerHTML = '';
+            songs.forEach((song, index) => {
+                const songEl = document.createElement('div');
+                songEl.className = 'song';
+                songEl.innerHTML = `
+                    <div>
+                        <div class="song-number">${index + 1}</div>
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="song-info">
+                        <img src="${song.cover}" alt="${song.title}" class="song-cover">
+                        <div class="song-details">
+                            <h3>${song.title}</h3>
+                            <p>${song.artist}</p>
+                        </div>
+                    </div>
+                    <div class="song-album">${song.album}</div>
+                    <div class="song-date">${song.date}</div>
+                    <div class="song-actions">
+                        <span class="heart-icon">♥</span>
+                        <span class="duration">${song.duration}</span>
+                        <span class="more-icon">⋯</span>
+                    </div>
+                `;
+                songsList.appendChild(songEl);
+            });
+
+            document.getElementById('song-count').textContent = songs.length;
+        }
+
+        playBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            playBtn.innerHTML = isPlaying ? '⏸' : '▶';
+        });
+
+        shuffleBtn.addEventListener('click', () => {
+            for (let i = songs.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [songs[i], songs[j]] = [songs[j], songs[i]];
+            }
+            renderSongs();
+        });
+
+        renderSongs();
+    </script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jazz Essentials - Spotify</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #1a1a2e 0%, #0f0f0f 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: flex-end;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .playlist-cover {
+            width: 232px;
+            height: 232px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        }
+
+        .playlist-info h1 {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            letter-spacing: -2px;
+        }
+
+        .playlist-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #b3b3b3;
+        }
+
+        .playlist-meta span {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            background: #1db954;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.06);
+            background: #1ed760;
+        }
+
+        .play-btn::after {
+            content: '▶';
+            font-size: 20px;
+            color: #000;
+            margin-left: 3px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: #b3b3b3;
+            font-size: 32px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .icon-btn:hover {
+            color: #ffffff;
+        }
+
+        .tracks-header {
+            display: grid;
+            grid-template-columns: 40px 1fr 200px 100px;
+            gap: 16px;
+            padding: 8px 16px;
+            border-bottom: 1px solid #282828;
+            color: #b3b3b3;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .track {
+            display: grid;
+            grid-template-columns: 40px 1fr 200px 100px;
+            gap: 16px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background 0.2s;
+            cursor: pointer;
+            align-items: center;
+        }
+
+        .track:hover {
+            background: #282828;
+        }
+
+        .track-number {
+            color: #b3b3b3;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .track:hover .track-number {
+            display: none;
+        }
+
+        .track:hover .track-number::before {
+            content: '▶';
+            display: block;
+            color: #ffffff;
+        }
+
+        .track-info {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .track-image {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .track-details {
+            overflow: hidden;
+        }
+
+        .track-name {
+            font-size: 16px;
+            font-weight: 400;
+            color: #ffffff;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .track-artist {
+            font-size: 14px;
+            color: #b3b3b3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .track:hover .track-artist {
+            color: #ffffff;
+        }
+
+        .track-album {
+            color: #b3b3b3;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .track-duration {
+            color: #b3b3b3;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .like-btn {
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .track:hover .like-btn {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .playlist-info h1 {
+                font-size: 42px;
+            }
+
+            .playlist-cover {
+                width: 150px;
+                height: 150px;
+                font-size: 50px;
+            }
+
+            .tracks-header {
+                grid-template-columns: 40px 1fr 100px;
+            }
+
+            .track {
+                grid-template-columns: 40px 1fr 100px;
+            }
+
+            .track-album {
+                display: none;
+            }
+
+            .tracks-header span:nth-child(3) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="playlist-cover">🎷</div>
+                <div class="playlist-info">
+                    <p style="font-size: 14px; font-weight: 700; margin-bottom: 8px;">PLAYLIST</p>
+                    <h1>Jazz Essentials</h1>
+                    <p style="font-size: 14px; color: #b3b3b3; margin-bottom: 10px;">The finest jazz classics from legends past and present</p>
+                    <div class="playlist-meta">
+                        <span>Spotify</span> • 50 songs, 3 hr 24 min
+                    </div>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="play-btn"></button>
+                <button class="icon-btn like-btn">♡</button>
+                <button class="icon-btn">⋯</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="tracks-header">
+                <span>#</span>
+                <span>Title</span>
+                <span>Album</span>
+                <span>⏱</span>
+            </div>
+            <div id="tracks-list"></div>
+        </main>
+    </div>
+
+    <script>
+        const tracks = [
+            { name: "Take Five", artist: "Dave Brubeck", album: "Time Out", duration: "5:24" },
+            { name: "So What", artist: "Miles Davis", album: "Kind of Blue", duration: "9:22" },
+            { name: "Round Midnight", artist: "Thelonious Monk", album: "Genius of Modern Music", duration: "3:21" },
+            { name: "My Favorite Things", artist: "John Coltrane", album: "My Favorite Things", duration: "13:42" },
+            { name: "In a Sentimental Mood", artist: "Duke Ellington & John Coltrane", album: "Duke Ellington & John Coltrane", duration: "4:16" },
+            { name: "Blue in Green", artist: "Miles Davis", album: "Kind of Blue", duration: "5:37" },
+            { name: "Autumn Leaves", artist: "Bill Evans Trio", album: "Portrait in Jazz", duration: "4:59" },
+            { name: "Cantaloupe Island", artist: "Herbie Hancock", album: "Empyrean Isles", duration: "5:32" },
+            { name: "A Love Supreme, Pt. 1", artist: "John Coltrane", album: "A Love Supreme", duration: "7:42" },
+            { name: "Summertime", artist: "Ella Fitzgerald & Louis Armstrong", album: "Porgy and Bess", duration: "4:18" },
+            { name: "Freddie Freeloader", artist: "Miles Davis", album: "Kind of Blue", duration: "9:33" },
+            { name: "Body and Soul", artist: "Coleman Hawkins", album: "Body and Soul", duration: "3:02" },
+            { name: "Strange Fruit", artist: "Billie Holiday", album: "The Very Best of Billie Holiday", duration: "3:12" },
+            { name: "Birdland", artist: "Weather Report", album: "Heavy Weather", duration: "5:58" },
+            { name: "Spain", artist: "Chick Corea", album: "Light as a Feather", duration: "9:48" },
+            { name: "Maiden Voyage", artist: "Herbie Hancock", album: "Maiden Voyage", duration: "7:37" },
+            { name: "Afro Blue", artist: "John Coltrane", album: "Live at Birdland", duration: "10:48" },
+            { name: "Footprints", artist: "Wayne Shorter", album: "Adam's Apple", duration: "7:23" },
+            { name: "Stolen Moments", artist: "Oliver Nelson", album: "The Blues and the Abstract Truth", duration: "8:52" },
+            { name: "Caravan", artist: "Duke Ellington", album: "Duke Ellington at Newport", duration: "13:24" }
+        ];
+
+        const tracksList = document.getElementById('tracks-list');
+
+        tracks.forEach((track, index) => {
+            const trackElement = document.createElement('div');
+            trackElement.className = 'track';
+            trackElement.innerHTML = `
+                <div class="track-number">${index + 1}</div>
+                <div class="track-info">
+                    <div class="track-image"></div>
+                    <div class="track-details">
+                        <div class="track-name">${track.name}</div>
+                        <div class="track-artist">${track.artist}</div>
+                    </div>
+                </div>
+                <div class="track-album">${track.album}</div>
+                <div class="track-duration">${track.duration}</div>
+            `;
+            tracksList.appendChild(trackElement);
+        });
+
+        document.querySelectorAll('.track').forEach(track => {
+            track.addEventListener('click', () => {
+                console.log('Playing track');
+            });
+        });
+
+        document.querySelector('.play-btn').addEventListener('click', () => {
+            console.log('Playing playlist');
+        });
+    </script>
+</body>
+</html>

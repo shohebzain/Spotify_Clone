@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Classics - Spotify</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #1e3a5f 0%, #121212 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff, #b3b3b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #b3b3b3;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #181818;
+            border-radius: 8px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            background: #282828;
+            transform: translateY(-4px);
+        }
+
+        .card-image {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .play-btn {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            width: 48px;
+            height: 48px;
+            background: #1db954;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .card:hover .play-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .play-btn::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 12px solid #000;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            margin-left: 3px;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-subtitle {
+            color: #b3b3b3;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tracks-list {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .track-item {
+            display: grid;
+            grid-template-columns: 40px 3fr 2fr 1fr 40px;
+            gap: 16px;
+            padding: 12px;
+            border-radius: 4px;
+            align-items: center;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .track-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .track-number {
+            color: #b3b3b3;
+            text-align: center;
+        }
+
+        .track-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .track-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .track-artist {
+            color: #b3b3b3;
+            font-size: 0.9rem;
+        }
+
+        .track-album {
+            color: #b3b3b3;
+            font-size: 0.9rem;
+        }
+
+        .track-duration {
+            color: #b3b3b3;
+            text-align: right;
+        }
+
+        .track-like {
+            color: #b3b3b3;
+            cursor: pointer;
+            transition: color 0.2s;
+            font-size: 1.2rem;
+        }
+
+        .track-like:hover {
+            color: #1db954;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .cards-container {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 12px;
+            }
+
+            .track-item {
+                grid-template-columns: 30px 1fr 60px;
+                gap: 8px;
+            }
+
+            .track-album, .track-like {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎸 Rock Classics</h1>
+        <p>The greatest rock anthems of all time</p>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Featured Playlists</h2>
+        <div class="cards-container" id="playlists"></div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Iconic Albums</h2>
+        <div class="cards-container" id="albums"></div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Popular Rock Tracks</h2>
+        <div class="tracks-list" id="tracks"></div>
+    </div>
+
+    <script>
+        const playlists = [
+            { title: "Classic Rock Hits", subtitle: "The biggest rock anthems", icon: "🎸" },
+            { title: "70s Rock Legends", subtitle: "Golden era of rock", icon: "🌟" },
+            { title: "80s Rock Power", subtitle: "Hair metal & hard rock", icon: "⚡" },
+            { title: "90s Alternative", subtitle: "Grunge & alt-rock", icon: "🎵" },
+            { title: "Rock Ballads", subtitle: "Power ballads & slow jams", icon: "💔" },
+            { title: "Heavy Metal Essentials", subtitle: "The heaviest hits", icon: "🤘" }
+        ];
+
+        const albums = [
+            { title: "Led Zeppelin IV", artist: "Led Zeppelin", icon: "🎤" },
+            { title: "The Dark Side of the Moon", artist: "Pink Floyd", icon: "🌙" },
+            { title: "Back in Black", artist: "AC/DC", icon: "⚫" },
+            { title: "Nevermind", artist: "Nirvana", icon: "👶" },
+            { title: "Appetite for Destruction", artist: "Guns N' Roses", icon: "🌹" },
+            { title: "The Wall", artist: "Pink Floyd", icon: "🧱" }
+        ];
+
+        const tracks = [
+            { number: 1, name: "Stairway to Heaven", artist: "Led Zeppelin", album: "Led Zeppelin IV", duration: "8:02" },
+            { number: 2, name: "Bohemian Rhapsody", artist: "Queen", album: "A Night at the Opera", duration: "5:55" },
+            { number: 3, name: "Hotel California", artist: "Eagles", album: "Hotel California", duration: "6:30" },
+            { number: 4, name: "Sweet Child O' Mine", artist: "Guns N' Roses", album: "Appetite for Destruction", duration: "5:56" },
+            { number: 5, name: "Smells Like Teen Spirit", artist: "Nirvana", album: "Nevermind", duration: "5:01" },
+            { number: 6, name: "Back in Black", artist: "AC/DC", album: "Back in Black", duration: "4:15" },
+            { number: 7, name: "Free Bird", artist: "Lynyrd Skynyrd", album: "Pronounced", duration: "9:08" },
+            { number: 8, name: "Comfortably Numb", artist: "Pink Floyd", album: "The Wall", duration: "6:23" },
+            { number: 9, name: "Dream On", artist: "Aerosmith", album: "Aerosmith", duration: "4:27" },
+            { number: 10, name: "November Rain", artist: "Guns N' Roses", album: "Use Your Illusion I", duration: "8:57" }
+        ];
+
+        const gradients = [
+            "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+            "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+            "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)",
+            "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
+            "linear-gradient(135deg, #30cfd0 0%, #330867 100%)"
+        ];
+
+        function renderPlaylists() {
+            const container = document.getElementById('playlists');
+            playlists.forEach((playlist, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-image" style="background: ${gradients[index % gradients.length]}">
+                        ${playlist.icon}
+                        <div class="play-btn"></div>
+                    </div>
+                    <div class="card-title">${playlist.title}</div>
+                    <div class="card-subtitle">${playlist.subtitle}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderAlbums() {
+            const container = document.getElementById('albums');
+            albums.forEach((album, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-image" style="background: ${gradients[(index + 2) % gradients.length]}">
+                        ${album.icon}
+                        <div class="play-btn"></div>
+                    </div>
+                    <div class="card-title">${album.title}</div>
+                    <div class="card-subtitle">${album.artist}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderTracks() {
+            const container = document.getElementById('tracks');
+            tracks.forEach(track => {
+                const item = document.createElement('div');
+                item.className = 'track-item';
+                item.innerHTML = `
+                    <div class="track-number">${track.number}</div>
+                    <div class="track-info">
+                        <div class="track-name">${track.name}</div>
+                        <div class="track-artist">${track.artist}</div>
+                    </div>
+                    <div class="track-album">${track.album}</div>
+                    <div class="track-duration">${track.duration}</div>
+                    <div class="track-like">♡</div>
+                `;
+                
+                const likeBtn = item.querySelector('.track-like');
+                likeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    likeBtn.textContent = likeBtn.textContent === '♡' ? '♥' : '♡';
+                    likeBtn.style.color = likeBtn.textContent === '♥' ? '#1db954' : '#b3b3b3';
+                });
+                
+                container.appendChild(item);
+            });
+        }
+
+        renderPlaylists();
+        renderAlbums();
+        renderTracks();
+    </script>
+</body>
+</html>

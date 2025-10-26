@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Trip Playlist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .playlist-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .play-all-btn {
+            background: #1DB954;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .play-all-btn:hover {
+            background: #1ed760;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(29, 185, 84, 0.4);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1em;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-box input:focus {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .song-list {
+            list-style: none;
+        }
+
+        .song-item {
+            background: rgba(255, 255, 255, 0.15);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .song-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(10px);
+        }
+
+        .song-item.playing {
+            background: rgba(29, 185, 84, 0.3);
+            border: 2px solid #1DB954;
+        }
+
+        .song-number {
+            font-size: 1.2em;
+            font-weight: bold;
+            min-width: 30px;
+            opacity: 0.7;
+        }
+
+        .song-item.playing .song-number {
+            color: #1DB954;
+        }
+
+        .song-info {
+            flex: 1;
+        }
+
+        .song-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .song-artist {
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+
+        .song-duration {
+            opacity: 0.7;
+            font-size: 0.9em;
+        }
+
+        .play-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .song-item:hover .play-icon {
+            background: #1DB954;
+            transform: scale(1.1);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .song-item {
+                flex-wrap: wrap;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Road Trip Vibes 🎵</h1>
+            <p class="subtitle">Your ultimate highway soundtrack</p>
+        </header>
+
+        <div class="playlist-card">
+            <div class="controls">
+                <button class="play-all-btn" onclick="playAll()">
+                    ▶ Play All
+                </button>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Search songs..." onkeyup="filterSongs()">
+                </div>
+            </div>
+
+            <ul class="song-list" id="songList"></ul>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalSongs">20</span>
+                    <span class="stat-label">Songs</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="totalDuration">1h 18m</span>
+                    <span class="stat-label">Duration</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="currentPlaying">0</span>
+                    <span class="stat-label">Playing</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const songs = [
+            { title: "Life is a Highway", artist: "Tom Cochrane", duration: "4:32" },
+            { title: "Take It Easy", artist: "Eagles", duration: "3:31" },
+            { title: "Born to Run", artist: "Bruce Springsteen", duration: "4:30" },
+            { title: "Don't Stop Believin'", artist: "Journey", duration: "4:11" },
+            { title: "Go Your Own Way", artist: "Fleetwood Mac", duration: "3:38" },
+            { title: "Sweet Home Alabama", artist: "Lynyrd Skynyrd", duration: "4:43" },
+            { title: "Shut Up and Drive", artist: "Rihanna", duration: "3:34" },
+            { title: "Highway to Hell", artist: "AC/DC", duration: "3:28" },
+            { title: "I'm Gonna Be (500 Miles)", artist: "The Proclaimers", duration: "3:33" },
+            { title: "Pompeii", artist: "Bastille", duration: "3:34" },
+            { title: "Mr. Blue Sky", artist: "Electric Light Orchestra", duration: "5:03" },
+            { title: "Take Me Home, Country Roads", artist: "John Denver", duration: "3:13" },
+            { title: "Riptide", artist: "Vance Joy", duration: "3:24" },
+            { title: "Send Me on My Way", artist: "Rusted Root", duration: "4:25" },
+            { title: "Wagon Wheel", artist: "Darius Rucker", duration: "3:12" },
+            { title: "Uptown Funk", artist: "Mark Ronson ft. Bruno Mars", duration: "4:30" },
+            { title: "Walking on Sunshine", artist: "Katrina and the Waves", duration: "3:59" },
+            { title: "I Want to Break Free", artist: "Queen", duration: "3:20" },
+            { title: "Free Fallin'", artist: "Tom Petty", duration: "4:15" },
+            { title: "Africa", artist: "Toto", duration: "4:55" }
+        ];
+
+        let currentPlayingIndex = -1;
+
+        function renderSongs(songsToRender = songs) {
+            const songList = document.getElementById('songList');
+            songList.innerHTML = '';
+
+            songsToRender.forEach((song, index) => {
+                const li = document.createElement('li');
+                li.className = 'song-item';
+                li.onclick = () => playSong(index);
+                
+                li.innerHTML = `
+                    <span class="song-number">${index + 1}</span>
+                    <div class="song-info">
+                        <div class="song-title">${song.title}</div>
+                        <div class="song-artist">${song.artist}</div>
+                    </div>
+                    <span class="song-duration">${song.duration}</span>
+                    <div class="play-icon">▶</div>
+                `;
+                
+                songList.appendChild(li);
+            });
+        }
+
+        function playSong(index) {
+            const allSongs = document.querySelectorAll('.song-item');
+            
+            if (currentPlayingIndex === index) {
+                allSongs[index].classList.remove('playing');
+                currentPlayingIndex = -1;
+                document.getElementById('currentPlaying').textContent = '0';
+            } else {
+                allSongs.forEach(song => song.classList.remove('playing'));
+                allSongs[index].classList.add('playing');
+                currentPlayingIndex = index;
+                document.getElementById('currentPlaying').textContent = '1';
+            }
+        }
+
+        function playAll() {
+            const allSongs = document.querySelectorAll('.song-item');
+            allSongs.forEach(song => song.classList.remove('playing'));
+            
+            if (allSongs.length > 0) {
+                allSongs[0].classList.add('playing');
+                currentPlayingIndex = 0;
+                document.getElementById('currentPlaying').textContent = '1';
+            }
+        }
+
+        function filterSongs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filteredSongs = songs.filter(song => 
+                song.title.toLowerCase().includes(searchTerm) || 
+                song.artist.toLowerCase().includes(searchTerm)
+            );
+            renderSongs(filteredSongs);
+            document.getElementById('totalSongs').textContent = filteredSongs.length;
+        }
+
+        // Initialize
+        renderSongs();
+    </script>
+</body>
+</html>
