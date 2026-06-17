@@ -191,21 +191,6 @@ Optimized for:
 * Dark/Light theme switching
 * User profiles
 
----
-
-# 📸 Screenshots
-
-Add screenshots for:
-
-* Home Page
-* Search Page
-* Library
-* Playlist View
-* Music Player
-* Mobile View
-
----
-
 # 🤝 Contributing
 
 Contributions are welcome!
